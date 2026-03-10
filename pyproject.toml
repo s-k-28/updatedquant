@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "updatedquant"
+version = "0.2.0"
+description = "Foundational architecture for a high-frequency quantitative trading system"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2.0",
+  "SQLAlchemy>=2.0.0",
+  "psycopg2-binary>=2.9.9",
+  "scikit-learn>=1.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
